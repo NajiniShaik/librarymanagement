@@ -1,0 +1,126 @@
+### ==========================================
+### 1. AUTHENTICATION ENDPOINTS (PUBLIC)
+### ==========================================
+
+# @name registerMember
+POST http://localhost:5000/api/auth/register
+Content-Type: application/json
+
+{
+  "name": "Jane Member",
+  "email": "janemember@example.com",
+  "password": "secure123"
+}
+
+###
+
+# @name loginMember
+POST http://localhost:5000/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "janemember@example.com",
+  "password": "secure123"
+}
+
+### Copy the token from the login response above and paste it below:
+@memberToken = YOUR_PASTED_MEMBER_TOKEN
+
+###
+
+# @name loginLibrarian
+POST http://localhost:5000/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@library.com",
+  "password": "adminpassword123"
+}
+
+### Copy the token from the login response above and paste it below:
+@librarianToken = YOUR_PASTED_LIBRARIAN_TOKEN
+
+
+### ==========================================
+### 2. BOOK MANAGEMENT (LIBRARIAN ONLY CRUD)
+### ==========================================
+
+# @name addBook
+POST http://localhost:5000/api/books
+Authorization: Bearer {{librarianToken}}
+Content-Type: application/json
+
+{
+  "title": "Eloquent JavaScript",
+  "author": "Marijn Haverbeke",
+  "isbn": "978-1593279509",
+  "category": "Programming",
+  "quantity": 5
+}
+
+### Copy the generated book "_id" from the response and paste it below:
+@bookId = YOUR_PASTED_BOOK_ID
+
+###
+
+# @name getAllBooks
+GET http://localhost:5000/api/books
+Authorization: Bearer {{memberToken}}
+
+###
+
+# @name getBookById
+GET http://localhost:5000/api/books/{{bookId}}
+Authorization: Bearer {{memberToken}}
+
+###
+
+# @name updateBook
+PUT http://localhost:5000/api/books/{{bookId}}
+Authorization: Bearer {{librarianToken}}
+Content-Type: application/json
+
+{
+  "title": "Eloquent JavaScript, 3rd Edition",
+  "quantity": 8
+}
+
+### ==========================================
+### 3. BORROWING & TRANSACTIONS (MEMBER ONLY)
+### ==========================================
+
+# @name borrowBook
+POST http://localhost:5000/api/books/{{bookId}}/borrow
+Authorization: Bearer {{memberToken}}
+
+###
+
+# @name viewMyBorrowedBooks
+GET http://localhost:5000/api/members/me/books
+Authorization: Bearer {{memberToken}}
+
+###
+
+# @name returnBook
+POST http://localhost:5000/api/books/{{bookId}}/return
+Authorization: Bearer {{memberToken}}
+
+
+### ==========================================
+### 4. MEMBER MANAGEMENT (LIBRARIAN ONLY)
+### ==========================================
+
+# @name getAllMembers
+GET http://localhost:5000/api/members
+Authorization: Bearer {{librarianToken}}
+
+### Copy a member's "_id" to test the deletion path if desired:
+@deleteMemberId = TARGET_MEMBER_ID
+
+###
+
+# @name deleteMember
+DELETE http://localhost:5000/api/members/{{deleteMemberId}}
+Authorization: Bearer {{librarianToken}}
+
+
