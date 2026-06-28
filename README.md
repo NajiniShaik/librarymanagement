@@ -396,10 +396,9 @@ JWT_SECRET=your_jwt_secret_here
 
 
 🔗 Submission Links
-Live Deployment URL: [Insert Render/Railway Link Here]
-
+Live Deployment URL: https://librarymanagement-u9rh.onrender.com
+Github Link: https://github.com/NajiniShaik/librarymanagement
 Walkthrough Screen Recording: [Insert Google Drive/Loom Link Here]
-
 
 
 
